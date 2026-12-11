@@ -1,0 +1,1868 @@
+[
+  {
+    "id": "V1",
+    "nome": "Validação manual (seção 5)",
+    "situacao": "Caso calculado pelo professor",
+    "cfg": {
+      "externo": "FCFS",
+      "interno": "FCFS",
+      "qProc": 4,
+      "qThread": 2
+    },
+    "carga": {
+      "nome": "Validação manual",
+      "processos": [
+        {
+          "pid": 1,
+          "chegada": 0,
+          "prioridade": 1,
+          "threads": [
+            {
+              "tid": 1,
+              "chegada": 0,
+              "prioridade": 1,
+              "demanda": 3
+            },
+            {
+              "tid": 2,
+              "chegada": 0,
+              "prioridade": 1,
+              "demanda": 2
+            }
+          ]
+        },
+        {
+          "pid": 2,
+          "chegada": 1,
+          "prioridade": 1,
+          "threads": [
+            {
+              "tid": 1,
+              "chegada": 1,
+              "prioridade": 1,
+              "demanda": 1
+            }
+          ]
+        }
+      ]
+    },
+    "esperado": "[0,3) P1/T1; [3,5) P1/T2; [5,6) P2/T1",
+    "obtido": "[0,3) P1/T1; [3,5) P1/T2; [5,6) P2/T1",
+    "ok": true,
+    "metricas": {
+      "processos": [
+        {
+          "pid": 1,
+          "chegada": 0,
+          "prioridade": 1,
+          "nThreads": 2,
+          "demanda": 5,
+          "primeira": 0,
+          "conclusao": 5,
+          "resposta": 0,
+          "espera": 0,
+          "retorno": 5
+        },
+        {
+          "pid": 2,
+          "chegada": 1,
+          "prioridade": 1,
+          "nThreads": 1,
+          "demanda": 1,
+          "primeira": 5,
+          "conclusao": 6,
+          "resposta": 4,
+          "espera": 4,
+          "retorno": 5
+        }
+      ],
+      "threads": [
+        {
+          "pid": 1,
+          "tid": 1,
+          "chegada": 0,
+          "prioridade": 1,
+          "demanda": 3,
+          "primeira": 0,
+          "conclusao": 3,
+          "resposta": 0,
+          "espera": 0,
+          "retorno": 3
+        },
+        {
+          "pid": 1,
+          "tid": 2,
+          "chegada": 0,
+          "prioridade": 1,
+          "demanda": 2,
+          "primeira": 3,
+          "conclusao": 5,
+          "resposta": 3,
+          "espera": 3,
+          "retorno": 5
+        },
+        {
+          "pid": 2,
+          "tid": 1,
+          "chegada": 1,
+          "prioridade": 1,
+          "demanda": 1,
+          "primeira": 5,
+          "conclusao": 6,
+          "resposta": 4,
+          "espera": 4,
+          "retorno": 5
+        }
+      ],
+      "duracao": 6,
+      "ocupado": 6,
+      "ocioso": 0,
+      "utilizacao": 100,
+      "vazaoProc": 0.3333333333333333,
+      "vazaoThread": 0.5,
+      "trocasProc": 1,
+      "trocasThread": 2,
+      "eventosQuantum": []
+    }
+  },
+  {
+    "id": "V2",
+    "nome": "Exemplo de interação entre quanta (seção 3.1 / tabela 4.1)",
+    "situacao": "Quantum externo termina antes do interno; thread retoma com saldo; fim de quantum das duas esferas; novo despacho do mesmo par (PID, TID)",
+    "cfg": {
+      "externo": "RR",
+      "interno": "RR",
+      "qProc": 2,
+      "qThread": 3
+    },
+    "carga": {
+      "nome": "Exemplo 3.1",
+      "processos": [
+        {
+          "pid": 1,
+          "chegada": 0,
+          "prioridade": 1,
+          "threads": [
+            {
+              "tid": 1,
+              "chegada": 0,
+              "prioridade": 1,
+              "demanda": 4
+            },
+            {
+              "tid": 2,
+              "chegada": 0,
+              "prioridade": 1,
+              "demanda": 2
+            }
+          ]
+        },
+        {
+          "pid": 2,
+          "chegada": 0,
+          "prioridade": 1,
+          "threads": [
+            {
+              "tid": 1,
+              "chegada": 0,
+              "prioridade": 1,
+              "demanda": 2
+            }
+          ]
+        }
+      ]
+    },
+    "esperado": "[0,2) P1/T1; [2,4) P2/T1; [4,5) P1/T1; [5,6) P1/T2; [6,7) P1/T2; [7,8) P1/T1",
+    "obtido": "[0,2) P1/T1; [2,4) P2/T1; [4,5) P1/T1; [5,6) P1/T2; [6,7) P1/T2; [7,8) P1/T1",
+    "ok": true,
+    "metricas": {
+      "processos": [
+        {
+          "pid": 1,
+          "chegada": 0,
+          "prioridade": 1,
+          "nThreads": 2,
+          "demanda": 6,
+          "primeira": 0,
+          "conclusao": 8,
+          "resposta": 0,
+          "espera": 2,
+          "retorno": 8
+        },
+        {
+          "pid": 2,
+          "chegada": 0,
+          "prioridade": 1,
+          "nThreads": 1,
+          "demanda": 2,
+          "primeira": 2,
+          "conclusao": 4,
+          "resposta": 2,
+          "espera": 2,
+          "retorno": 4
+        }
+      ],
+      "threads": [
+        {
+          "pid": 1,
+          "tid": 1,
+          "chegada": 0,
+          "prioridade": 1,
+          "demanda": 4,
+          "primeira": 0,
+          "conclusao": 8,
+          "resposta": 0,
+          "espera": 4,
+          "retorno": 8
+        },
+        {
+          "pid": 1,
+          "tid": 2,
+          "chegada": 0,
+          "prioridade": 1,
+          "demanda": 2,
+          "primeira": 5,
+          "conclusao": 7,
+          "resposta": 5,
+          "espera": 5,
+          "retorno": 7
+        },
+        {
+          "pid": 2,
+          "tid": 1,
+          "chegada": 0,
+          "prioridade": 1,
+          "demanda": 2,
+          "primeira": 2,
+          "conclusao": 4,
+          "resposta": 2,
+          "espera": 2,
+          "retorno": 4
+        }
+      ],
+      "duracao": 8,
+      "ocupado": 8,
+      "ocioso": 0,
+      "utilizacao": 100,
+      "vazaoProc": 0.25,
+      "vazaoThread": 0.375,
+      "trocasProc": 2,
+      "trocasThread": 4,
+      "eventosQuantum": [
+        {
+          "t": 2,
+          "tipo": "fim_quantum_proc",
+          "pid": 1,
+          "tid": 1,
+          "thread_concluiu": false
+        },
+        {
+          "t": 5,
+          "tipo": "fim_quantum_thread",
+          "pid": 1,
+          "tid": 1,
+          "mesma": false
+        },
+        {
+          "t": 6,
+          "tipo": "fim_quantum_proc",
+          "pid": 1,
+          "tid": 2,
+          "thread_concluiu": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "T1",
+    "nome": "Chegada durante FCFS",
+    "situacao": "A entidade atual mantém o atendimento; a recém-chegada entra no fim da fila",
+    "cfg": {
+      "externo": "FCFS",
+      "interno": "FCFS",
+      "qProc": 4,
+      "qThread": 2
+    },
+    "carga": {
+      "nome": "T1",
+      "processos": [
+        {
+          "pid": 1,
+          "chegada": 0,
+          "prioridade": 1,
+          "threads": [
+            {
+              "tid": 1,
+              "chegada": 0,
+              "prioridade": 1,
+              "demanda": 4
+            }
+          ]
+        },
+        {
+          "pid": 2,
+          "chegada": 1,
+          "prioridade": 1,
+          "threads": [
+            {
+              "tid": 1,
+              "chegada": 1,
+              "prioridade": 1,
+              "demanda": 2
+            }
+          ]
+        },
+        {
+          "pid": 3,
+          "chegada": 2,
+          "prioridade": 1,
+          "threads": [
+            {
+              "tid": 1,
+              "chegada": 2,
+              "prioridade": 1,
+              "demanda": 1
+            }
+          ]
+        }
+      ]
+    },
+    "esperado": "[0,4) P1/T1; [4,6) P2/T1; [6,7) P3/T1",
+    "obtido": "[0,4) P1/T1; [4,6) P2/T1; [6,7) P3/T1",
+    "ok": true,
+    "metricas": {
+      "processos": [
+        {
+          "pid": 1,
+          "chegada": 0,
+          "prioridade": 1,
+          "nThreads": 1,
+          "demanda": 4,
+          "primeira": 0,
+          "conclusao": 4,
+          "resposta": 0,
+          "espera": 0,
+          "retorno": 4
+        },
+        {
+          "pid": 2,
+          "chegada": 1,
+          "prioridade": 1,
+          "nThreads": 1,
+          "demanda": 2,
+          "primeira": 4,
+          "conclusao": 6,
+          "resposta": 3,
+          "espera": 3,
+          "retorno": 5
+        },
+        {
+          "pid": 3,
+          "chegada": 2,
+          "prioridade": 1,
+          "nThreads": 1,
+          "demanda": 1,
+          "primeira": 6,
+          "conclusao": 7,
+          "resposta": 4,
+          "espera": 4,
+          "retorno": 5
+        }
+      ],
+      "threads": [
+        {
+          "pid": 1,
+          "tid": 1,
+          "chegada": 0,
+          "prioridade": 1,
+          "demanda": 4,
+          "primeira": 0,
+          "conclusao": 4,
+          "resposta": 0,
+          "espera": 0,
+          "retorno": 4
+        },
+        {
+          "pid": 2,
+          "tid": 1,
+          "chegada": 1,
+          "prioridade": 1,
+          "demanda": 2,
+          "primeira": 4,
+          "conclusao": 6,
+          "resposta": 3,
+          "espera": 3,
+          "retorno": 5
+        },
+        {
+          "pid": 3,
+          "tid": 1,
+          "chegada": 2,
+          "prioridade": 1,
+          "demanda": 1,
+          "primeira": 6,
+          "conclusao": 7,
+          "resposta": 4,
+          "espera": 4,
+          "retorno": 5
+        }
+      ],
+      "duracao": 7,
+      "ocupado": 7,
+      "ocioso": 0,
+      "utilizacao": 100,
+      "vazaoProc": 0.42857142857142855,
+      "vazaoThread": 0.42857142857142855,
+      "trocasProc": 2,
+      "trocasThread": 2,
+      "eventosQuantum": []
+    }
+  },
+  {
+    "id": "T2",
+    "nome": "Chegada de entidade curta durante SJF e empate no SJF",
+    "situacao": "A entidade atual não é interrompida; as demandas são comparadas na próxima seleção; empate (P3 e P4 com demanda 3) resolvido pela ordem da fila",
+    "cfg": {
+      "externo": "SJF",
+      "interno": "SJF",
+      "qProc": 4,
+      "qThread": 2
+    },
+    "carga": {
+      "nome": "T2",
+      "processos": [
+        {
+          "pid": 1,
+          "chegada": 0,
+          "prioridade": 1,
+          "threads": [
+            {
+              "tid": 1,
+              "chegada": 0,
+              "prioridade": 1,
+              "demanda": 5
+            }
+          ]
+        },
+        {
+          "pid": 2,
+          "chegada": 1,
+          "prioridade": 1,
+          "threads": [
+            {
+              "tid": 1,
+              "chegada": 1,
+              "prioridade": 1,
+              "demanda": 1
+            }
+          ]
+        },
+        {
+          "pid": 3,
+          "chegada": 1,
+          "prioridade": 1,
+          "threads": [
+            {
+              "tid": 1,
+              "chegada": 1,
+              "prioridade": 1,
+              "demanda": 3
+            }
+          ]
+        },
+        {
+          "pid": 4,
+          "chegada": 1,
+          "prioridade": 1,
+          "threads": [
+            {
+              "tid": 1,
+              "chegada": 1,
+              "prioridade": 1,
+              "demanda": 3
+            }
+          ]
+        }
+      ]
+    },
+    "esperado": "[0,5) P1/T1; [5,6) P2/T1; [6,9) P3/T1; [9,12) P4/T1",
+    "obtido": "[0,5) P1/T1; [5,6) P2/T1; [6,9) P3/T1; [9,12) P4/T1",
+    "ok": true,
+    "metricas": {
+      "processos": [
+        {
+          "pid": 1,
+          "chegada": 0,
+          "prioridade": 1,
+          "nThreads": 1,
+          "demanda": 5,
+          "primeira": 0,
+          "conclusao": 5,
+          "resposta": 0,
+          "espera": 0,
+          "retorno": 5
+        },
+        {
+          "pid": 2,
+          "chegada": 1,
+          "prioridade": 1,
+          "nThreads": 1,
+          "demanda": 1,
+          "primeira": 5,
+          "conclusao": 6,
+          "resposta": 4,
+          "espera": 4,
+          "retorno": 5
+        },
+        {
+          "pid": 3,
+          "chegada": 1,
+          "prioridade": 1,
+          "nThreads": 1,
+          "demanda": 3,
+          "primeira": 6,
+          "conclusao": 9,
+          "resposta": 5,
+          "espera": 5,
+          "retorno": 8
+        },
+        {
+          "pid": 4,
+          "chegada": 1,
+          "prioridade": 1,
+          "nThreads": 1,
+          "demanda": 3,
+          "primeira": 9,
+          "conclusao": 12,
+          "resposta": 8,
+          "espera": 8,
+          "retorno": 11
+        }
+      ],
+      "threads": [
+        {
+          "pid": 1,
+          "tid": 1,
+          "chegada": 0,
+          "prioridade": 1,
+          "demanda": 5,
+          "primeira": 0,
+          "conclusao": 5,
+          "resposta": 0,
+          "espera": 0,
+          "retorno": 5
+        },
+        {
+          "pid": 2,
+          "tid": 1,
+          "chegada": 1,
+          "prioridade": 1,
+          "demanda": 1,
+          "primeira": 5,
+          "conclusao": 6,
+          "resposta": 4,
+          "espera": 4,
+          "retorno": 5
+        },
+        {
+          "pid": 3,
+          "tid": 1,
+          "chegada": 1,
+          "prioridade": 1,
+          "demanda": 3,
+          "primeira": 6,
+          "conclusao": 9,
+          "resposta": 5,
+          "espera": 5,
+          "retorno": 8
+        },
+        {
+          "pid": 4,
+          "tid": 1,
+          "chegada": 1,
+          "prioridade": 1,
+          "demanda": 3,
+          "primeira": 9,
+          "conclusao": 12,
+          "resposta": 8,
+          "espera": 8,
+          "retorno": 11
+        }
+      ],
+      "duracao": 12,
+      "ocupado": 12,
+      "ocioso": 0,
+      "utilizacao": 100,
+      "vazaoProc": 0.3333333333333333,
+      "vazaoThread": 0.3333333333333333,
+      "trocasProc": 3,
+      "trocasThread": 3,
+      "eventosQuantum": []
+    }
+  },
+  {
+    "id": "T3",
+    "nome": "SJF de processos considera threads futuras",
+    "situacao": "P1 tem T1 (2 u.t., chega em 0) e T2 (8 u.t., chega em 3): soma 10 > P2 (5). P2 deve ser escolhido primeiro",
+    "cfg": {
+      "externo": "SJF",
+      "interno": "FCFS",
+      "qProc": 4,
+      "qThread": 2
+    },
+    "carga": {
+      "nome": "T3",
+      "processos": [
+        {
+          "pid": 1,
+          "chegada": 0,
+          "prioridade": 1,
+          "threads": [
+            {
+              "tid": 1,
+              "chegada": 0,
+              "prioridade": 1,
+              "demanda": 2
+            },
+            {
+              "tid": 2,
+              "chegada": 3,
+              "prioridade": 1,
+              "demanda": 8
+            }
+          ]
+        },
+        {
+          "pid": 2,
+          "chegada": 0,
+          "prioridade": 1,
+          "threads": [
+            {
+              "tid": 1,
+              "chegada": 0,
+              "prioridade": 1,
+              "demanda": 5
+            }
+          ]
+        }
+      ]
+    },
+    "esperado": "[0,5) P2/T1; [5,7) P1/T1; [7,15) P1/T2",
+    "obtido": "[0,5) P2/T1; [5,7) P1/T1; [7,15) P1/T2",
+    "ok": true,
+    "metricas": {
+      "processos": [
+        {
+          "pid": 1,
+          "chegada": 0,
+          "prioridade": 1,
+          "nThreads": 2,
+          "demanda": 10,
+          "primeira": 5,
+          "conclusao": 15,
+          "resposta": 5,
+          "espera": 5,
+          "retorno": 15
+        },
+        {
+          "pid": 2,
+          "chegada": 0,
+          "prioridade": 1,
+          "nThreads": 1,
+          "demanda": 5,
+          "primeira": 0,
+          "conclusao": 5,
+          "resposta": 0,
+          "espera": 0,
+          "retorno": 5
+        }
+      ],
+      "threads": [
+        {
+          "pid": 1,
+          "tid": 1,
+          "chegada": 0,
+          "prioridade": 1,
+          "demanda": 2,
+          "primeira": 5,
+          "conclusao": 7,
+          "resposta": 5,
+          "espera": 5,
+          "retorno": 7
+        },
+        {
+          "pid": 1,
+          "tid": 2,
+          "chegada": 3,
+          "prioridade": 1,
+          "demanda": 8,
+          "primeira": 7,
+          "conclusao": 15,
+          "resposta": 4,
+          "espera": 4,
+          "retorno": 12
+        },
+        {
+          "pid": 2,
+          "tid": 1,
+          "chegada": 0,
+          "prioridade": 1,
+          "demanda": 5,
+          "primeira": 0,
+          "conclusao": 5,
+          "resposta": 0,
+          "espera": 0,
+          "retorno": 5
+        }
+      ],
+      "duracao": 15,
+      "ocupado": 15,
+      "ocioso": 0,
+      "utilizacao": 100,
+      "vazaoProc": 0.13333333333333333,
+      "vazaoThread": 0.2,
+      "trocasProc": 1,
+      "trocasThread": 2,
+      "eventosQuantum": []
+    }
+  },
+  {
+    "id": "T4",
+    "nome": "Chegada de prioridade maior e empate em Prioridade",
+    "situacao": "P2 (prioridade 1) chega durante P1 (prioridade 3) e não causa preempção; P2 e P3 empatam em prioridade 1 e prevalece a ordem de entrada na fila; P4 (prioridade 2) vem depois",
+    "cfg": {
+      "externo": "PRIO",
+      "interno": "PRIO",
+      "qProc": 4,
+      "qThread": 2
+    },
+    "carga": {
+      "nome": "T4",
+      "processos": [
+        {
+          "pid": 1,
+          "chegada": 0,
+          "prioridade": 3,
+          "threads": [
+            {
+              "tid": 1,
+              "chegada": 0,
+              "prioridade": 1,
+              "demanda": 4
+            }
+          ]
+        },
+        {
+          "pid": 2,
+          "chegada": 1,
+          "prioridade": 1,
+          "threads": [
+            {
+              "tid": 1,
+              "chegada": 1,
+              "prioridade": 1,
+              "demanda": 2
+            }
+          ]
+        },
+        {
+          "pid": 3,
+          "chegada": 2,
+          "prioridade": 1,
+          "threads": [
+            {
+              "tid": 1,
+              "chegada": 2,
+              "prioridade": 1,
+              "demanda": 2
+            }
+          ]
+        },
+        {
+          "pid": 4,
+          "chegada": 2,
+          "prioridade": 2,
+          "threads": [
+            {
+              "tid": 1,
+              "chegada": 2,
+              "prioridade": 1,
+              "demanda": 1
+            }
+          ]
+        }
+      ]
+    },
+    "esperado": "[0,4) P1/T1; [4,6) P2/T1; [6,8) P3/T1; [8,9) P4/T1",
+    "obtido": "[0,4) P1/T1; [4,6) P2/T1; [6,8) P3/T1; [8,9) P4/T1",
+    "ok": true,
+    "metricas": {
+      "processos": [
+        {
+          "pid": 1,
+          "chegada": 0,
+          "prioridade": 3,
+          "nThreads": 1,
+          "demanda": 4,
+          "primeira": 0,
+          "conclusao": 4,
+          "resposta": 0,
+          "espera": 0,
+          "retorno": 4
+        },
+        {
+          "pid": 2,
+          "chegada": 1,
+          "prioridade": 1,
+          "nThreads": 1,
+          "demanda": 2,
+          "primeira": 4,
+          "conclusao": 6,
+          "resposta": 3,
+          "espera": 3,
+          "retorno": 5
+        },
+        {
+          "pid": 3,
+          "chegada": 2,
+          "prioridade": 1,
+          "nThreads": 1,
+          "demanda": 2,
+          "primeira": 6,
+          "conclusao": 8,
+          "resposta": 4,
+          "espera": 4,
+          "retorno": 6
+        },
+        {
+          "pid": 4,
+          "chegada": 2,
+          "prioridade": 2,
+          "nThreads": 1,
+          "demanda": 1,
+          "primeira": 8,
+          "conclusao": 9,
+          "resposta": 6,
+          "espera": 6,
+          "retorno": 7
+        }
+      ],
+      "threads": [
+        {
+          "pid": 1,
+          "tid": 1,
+          "chegada": 0,
+          "prioridade": 1,
+          "demanda": 4,
+          "primeira": 0,
+          "conclusao": 4,
+          "resposta": 0,
+          "espera": 0,
+          "retorno": 4
+        },
+        {
+          "pid": 2,
+          "tid": 1,
+          "chegada": 1,
+          "prioridade": 1,
+          "demanda": 2,
+          "primeira": 4,
+          "conclusao": 6,
+          "resposta": 3,
+          "espera": 3,
+          "retorno": 5
+        },
+        {
+          "pid": 3,
+          "tid": 1,
+          "chegada": 2,
+          "prioridade": 1,
+          "demanda": 2,
+          "primeira": 6,
+          "conclusao": 8,
+          "resposta": 4,
+          "espera": 4,
+          "retorno": 6
+        },
+        {
+          "pid": 4,
+          "tid": 1,
+          "chegada": 2,
+          "prioridade": 1,
+          "demanda": 1,
+          "primeira": 8,
+          "conclusao": 9,
+          "resposta": 6,
+          "espera": 6,
+          "retorno": 7
+        }
+      ],
+      "duracao": 9,
+      "ocupado": 9,
+      "ocioso": 0,
+      "utilizacao": 100,
+      "vazaoProc": 0.4444444444444444,
+      "vazaoThread": 0.4444444444444444,
+      "trocasProc": 3,
+      "trocasThread": 3,
+      "eventosQuantum": []
+    }
+  },
+  {
+    "id": "T5",
+    "nome": "Chegada no fim de um quantum (nível de processos)",
+    "situacao": "P2 chega em 2, quando o quantum de P1 acaba; P2 entra na fila antes de P1",
+    "cfg": {
+      "externo": "RR",
+      "interno": "FCFS",
+      "qProc": 2,
+      "qThread": 2
+    },
+    "carga": {
+      "nome": "T5",
+      "processos": [
+        {
+          "pid": 1,
+          "chegada": 0,
+          "prioridade": 1,
+          "threads": [
+            {
+              "tid": 1,
+              "chegada": 0,
+              "prioridade": 1,
+              "demanda": 4
+            }
+          ]
+        },
+        {
+          "pid": 2,
+          "chegada": 2,
+          "prioridade": 1,
+          "threads": [
+            {
+              "tid": 1,
+              "chegada": 2,
+              "prioridade": 1,
+              "demanda": 2
+            }
+          ]
+        }
+      ]
+    },
+    "esperado": "[0,2) P1/T1; [2,4) P2/T1; [4,6) P1/T1",
+    "obtido": "[0,2) P1/T1; [2,4) P2/T1; [4,6) P1/T1",
+    "ok": true,
+    "metricas": {
+      "processos": [
+        {
+          "pid": 1,
+          "chegada": 0,
+          "prioridade": 1,
+          "nThreads": 1,
+          "demanda": 4,
+          "primeira": 0,
+          "conclusao": 6,
+          "resposta": 0,
+          "espera": 2,
+          "retorno": 6
+        },
+        {
+          "pid": 2,
+          "chegada": 2,
+          "prioridade": 1,
+          "nThreads": 1,
+          "demanda": 2,
+          "primeira": 2,
+          "conclusao": 4,
+          "resposta": 0,
+          "espera": 0,
+          "retorno": 2
+        }
+      ],
+      "threads": [
+        {
+          "pid": 1,
+          "tid": 1,
+          "chegada": 0,
+          "prioridade": 1,
+          "demanda": 4,
+          "primeira": 0,
+          "conclusao": 6,
+          "resposta": 0,
+          "espera": 2,
+          "retorno": 6
+        },
+        {
+          "pid": 2,
+          "tid": 1,
+          "chegada": 2,
+          "prioridade": 1,
+          "demanda": 2,
+          "primeira": 2,
+          "conclusao": 4,
+          "resposta": 0,
+          "espera": 0,
+          "retorno": 2
+        }
+      ],
+      "duracao": 6,
+      "ocupado": 6,
+      "ocioso": 0,
+      "utilizacao": 100,
+      "vazaoProc": 0.3333333333333333,
+      "vazaoThread": 0.3333333333333333,
+      "trocasProc": 2,
+      "trocasThread": 2,
+      "eventosQuantum": [
+        {
+          "t": 2,
+          "tipo": "fim_quantum_proc",
+          "pid": 1,
+          "tid": 1,
+          "thread_concluiu": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "T6",
+    "nome": "Chegada no fim de um quantum (nível de threads)",
+    "situacao": "T2 chega em 2, quando o quantum de T1 acaba; T2 entra na fila de threads antes de T1",
+    "cfg": {
+      "externo": "FCFS",
+      "interno": "RR",
+      "qProc": 4,
+      "qThread": 2
+    },
+    "carga": {
+      "nome": "T6",
+      "processos": [
+        {
+          "pid": 1,
+          "chegada": 0,
+          "prioridade": 1,
+          "threads": [
+            {
+              "tid": 1,
+              "chegada": 0,
+              "prioridade": 1,
+              "demanda": 4
+            },
+            {
+              "tid": 2,
+              "chegada": 2,
+              "prioridade": 1,
+              "demanda": 2
+            }
+          ]
+        }
+      ]
+    },
+    "esperado": "[0,2) P1/T1; [2,4) P1/T2; [4,6) P1/T1",
+    "obtido": "[0,2) P1/T1; [2,4) P1/T2; [4,6) P1/T1",
+    "ok": true,
+    "metricas": {
+      "processos": [
+        {
+          "pid": 1,
+          "chegada": 0,
+          "prioridade": 1,
+          "nThreads": 2,
+          "demanda": 6,
+          "primeira": 0,
+          "conclusao": 6,
+          "resposta": 0,
+          "espera": 0,
+          "retorno": 6
+        }
+      ],
+      "threads": [
+        {
+          "pid": 1,
+          "tid": 1,
+          "chegada": 0,
+          "prioridade": 1,
+          "demanda": 4,
+          "primeira": 0,
+          "conclusao": 6,
+          "resposta": 0,
+          "espera": 2,
+          "retorno": 6
+        },
+        {
+          "pid": 1,
+          "tid": 2,
+          "chegada": 2,
+          "prioridade": 1,
+          "demanda": 2,
+          "primeira": 2,
+          "conclusao": 4,
+          "resposta": 0,
+          "espera": 0,
+          "retorno": 2
+        }
+      ],
+      "duracao": 6,
+      "ocupado": 6,
+      "ocioso": 0,
+      "utilizacao": 100,
+      "vazaoProc": 0.16666666666666666,
+      "vazaoThread": 0.3333333333333333,
+      "trocasProc": 0,
+      "trocasThread": 2,
+      "eventosQuantum": [
+        {
+          "t": 2,
+          "tipo": "fim_quantum_thread",
+          "pid": 1,
+          "tid": 1,
+          "mesma": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "T7",
+    "nome": "Fim simultâneo dos dois quanta",
+    "situacao": "Em t=2 os dois quanta (2 u.t.) acabam juntos: T1 vai ao fim da fila de threads e P1 ao fim da fila de processos. Em t=6, T2 termina junto com o quantum de P1",
+    "cfg": {
+      "externo": "RR",
+      "interno": "RR",
+      "qProc": 2,
+      "qThread": 2
+    },
+    "carga": {
+      "nome": "T7",
+      "processos": [
+        {
+          "pid": 1,
+          "chegada": 0,
+          "prioridade": 1,
+          "threads": [
+            {
+              "tid": 1,
+              "chegada": 0,
+              "prioridade": 1,
+              "demanda": 4
+            },
+            {
+              "tid": 2,
+              "chegada": 0,
+              "prioridade": 1,
+              "demanda": 2
+            }
+          ]
+        },
+        {
+          "pid": 2,
+          "chegada": 0,
+          "prioridade": 1,
+          "threads": [
+            {
+              "tid": 1,
+              "chegada": 0,
+              "prioridade": 1,
+              "demanda": 3
+            }
+          ]
+        }
+      ]
+    },
+    "esperado": "[0,2) P1/T1; [2,4) P2/T1; [4,6) P1/T2; [6,7) P2/T1; [7,9) P1/T1",
+    "obtido": "[0,2) P1/T1; [2,4) P2/T1; [4,6) P1/T2; [6,7) P2/T1; [7,9) P1/T1",
+    "ok": true,
+    "metricas": {
+      "processos": [
+        {
+          "pid": 1,
+          "chegada": 0,
+          "prioridade": 1,
+          "nThreads": 2,
+          "demanda": 6,
+          "primeira": 0,
+          "conclusao": 9,
+          "resposta": 0,
+          "espera": 3,
+          "retorno": 9
+        },
+        {
+          "pid": 2,
+          "chegada": 0,
+          "prioridade": 1,
+          "nThreads": 1,
+          "demanda": 3,
+          "primeira": 2,
+          "conclusao": 7,
+          "resposta": 2,
+          "espera": 4,
+          "retorno": 7
+        }
+      ],
+      "threads": [
+        {
+          "pid": 1,
+          "tid": 1,
+          "chegada": 0,
+          "prioridade": 1,
+          "demanda": 4,
+          "primeira": 0,
+          "conclusao": 9,
+          "resposta": 0,
+          "espera": 5,
+          "retorno": 9
+        },
+        {
+          "pid": 1,
+          "tid": 2,
+          "chegada": 0,
+          "prioridade": 1,
+          "demanda": 2,
+          "primeira": 4,
+          "conclusao": 6,
+          "resposta": 4,
+          "espera": 4,
+          "retorno": 6
+        },
+        {
+          "pid": 2,
+          "tid": 1,
+          "chegada": 0,
+          "prioridade": 1,
+          "demanda": 3,
+          "primeira": 2,
+          "conclusao": 7,
+          "resposta": 2,
+          "espera": 4,
+          "retorno": 7
+        }
+      ],
+      "duracao": 9,
+      "ocupado": 9,
+      "ocioso": 0,
+      "utilizacao": 100,
+      "vazaoProc": 0.2222222222222222,
+      "vazaoThread": 0.3333333333333333,
+      "trocasProc": 4,
+      "trocasThread": 4,
+      "eventosQuantum": [
+        {
+          "t": 2,
+          "tipo": "fim_quantum_proc",
+          "pid": 1,
+          "tid": 1,
+          "thread_concluiu": false
+        },
+        {
+          "t": 2,
+          "tipo": "fim_quantum_thread",
+          "pid": 1,
+          "tid": 1,
+          "mesma": false
+        },
+        {
+          "t": 4,
+          "tipo": "fim_quantum_proc",
+          "pid": 2,
+          "tid": 1,
+          "thread_concluiu": false
+        },
+        {
+          "t": 4,
+          "tipo": "fim_quantum_thread",
+          "pid": 2,
+          "tid": 1,
+          "mesma": false
+        },
+        {
+          "t": 6,
+          "tipo": "fim_quantum_proc",
+          "pid": 1,
+          "tid": 2,
+          "thread_concluiu": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "T8",
+    "nome": "Thread futura e ociosidade",
+    "situacao": "T1 executa em [0,2); T2 do mesmo processo só chega em 5; CPU ociosa em [2,5). O intervalo entra no retorno e fica fora da espera",
+    "cfg": {
+      "externo": "FCFS",
+      "interno": "FCFS",
+      "qProc": 4,
+      "qThread": 2
+    },
+    "carga": {
+      "nome": "T8",
+      "processos": [
+        {
+          "pid": 1,
+          "chegada": 0,
+          "prioridade": 1,
+          "threads": [
+            {
+              "tid": 1,
+              "chegada": 0,
+              "prioridade": 1,
+              "demanda": 2
+            },
+            {
+              "tid": 2,
+              "chegada": 5,
+              "prioridade": 1,
+              "demanda": 3
+            }
+          ]
+        }
+      ]
+    },
+    "esperado": "[0,2) P1/T1; [2,5) ocioso; [5,8) P1/T2",
+    "obtido": "[0,2) P1/T1; [2,5) ocioso; [5,8) P1/T2",
+    "ok": true,
+    "metricas": {
+      "processos": [
+        {
+          "pid": 1,
+          "chegada": 0,
+          "prioridade": 1,
+          "nThreads": 2,
+          "demanda": 5,
+          "primeira": 0,
+          "conclusao": 8,
+          "resposta": 0,
+          "espera": 0,
+          "retorno": 8
+        }
+      ],
+      "threads": [
+        {
+          "pid": 1,
+          "tid": 1,
+          "chegada": 0,
+          "prioridade": 1,
+          "demanda": 2,
+          "primeira": 0,
+          "conclusao": 2,
+          "resposta": 0,
+          "espera": 0,
+          "retorno": 2
+        },
+        {
+          "pid": 1,
+          "tid": 2,
+          "chegada": 5,
+          "prioridade": 1,
+          "demanda": 3,
+          "primeira": 5,
+          "conclusao": 8,
+          "resposta": 0,
+          "espera": 0,
+          "retorno": 3
+        }
+      ],
+      "duracao": 8,
+      "ocupado": 5,
+      "ocioso": 3,
+      "utilizacao": 62.5,
+      "vazaoProc": 0.125,
+      "vazaoThread": 0.25,
+      "trocasProc": 0,
+      "trocasThread": 0,
+      "eventosQuantum": []
+    }
+  },
+  {
+    "id": "T9",
+    "nome": "Chegada à fila alta durante atendimento da fila normal (nível de processos)",
+    "situacao": "P1 (prioridade 3, fila normal) não é interrompido por P3 e P4 (prioridade 1); ao terminar, a fila alta tem preferência sobre P2 (prioridade 2, chegou antes) e usa RR com quantum 2",
+    "cfg": {
+      "externo": "MQ",
+      "interno": "FCFS",
+      "qProc": 2,
+      "qThread": 2
+    },
+    "carga": {
+      "nome": "T9",
+      "processos": [
+        {
+          "pid": 1,
+          "chegada": 0,
+          "prioridade": 3,
+          "threads": [
+            {
+              "tid": 1,
+              "chegada": 0,
+              "prioridade": 1,
+              "demanda": 5
+            }
+          ]
+        },
+        {
+          "pid": 2,
+          "chegada": 1,
+          "prioridade": 2,
+          "threads": [
+            {
+              "tid": 1,
+              "chegada": 1,
+              "prioridade": 1,
+              "demanda": 2
+            }
+          ]
+        },
+        {
+          "pid": 3,
+          "chegada": 2,
+          "prioridade": 1,
+          "threads": [
+            {
+              "tid": 1,
+              "chegada": 2,
+              "prioridade": 1,
+              "demanda": 3
+            }
+          ]
+        },
+        {
+          "pid": 4,
+          "chegada": 3,
+          "prioridade": 1,
+          "threads": [
+            {
+              "tid": 1,
+              "chegada": 3,
+              "prioridade": 1,
+              "demanda": 2
+            }
+          ]
+        }
+      ]
+    },
+    "esperado": "[0,5) P1/T1; [5,7) P3/T1; [7,9) P4/T1; [9,10) P3/T1; [10,12) P2/T1",
+    "obtido": "[0,5) P1/T1; [5,7) P3/T1; [7,9) P4/T1; [9,10) P3/T1; [10,12) P2/T1",
+    "ok": true,
+    "metricas": {
+      "processos": [
+        {
+          "pid": 1,
+          "chegada": 0,
+          "prioridade": 3,
+          "nThreads": 1,
+          "demanda": 5,
+          "primeira": 0,
+          "conclusao": 5,
+          "resposta": 0,
+          "espera": 0,
+          "retorno": 5
+        },
+        {
+          "pid": 2,
+          "chegada": 1,
+          "prioridade": 2,
+          "nThreads": 1,
+          "demanda": 2,
+          "primeira": 10,
+          "conclusao": 12,
+          "resposta": 9,
+          "espera": 9,
+          "retorno": 11
+        },
+        {
+          "pid": 3,
+          "chegada": 2,
+          "prioridade": 1,
+          "nThreads": 1,
+          "demanda": 3,
+          "primeira": 5,
+          "conclusao": 10,
+          "resposta": 3,
+          "espera": 5,
+          "retorno": 8
+        },
+        {
+          "pid": 4,
+          "chegada": 3,
+          "prioridade": 1,
+          "nThreads": 1,
+          "demanda": 2,
+          "primeira": 7,
+          "conclusao": 9,
+          "resposta": 4,
+          "espera": 4,
+          "retorno": 6
+        }
+      ],
+      "threads": [
+        {
+          "pid": 1,
+          "tid": 1,
+          "chegada": 0,
+          "prioridade": 1,
+          "demanda": 5,
+          "primeira": 0,
+          "conclusao": 5,
+          "resposta": 0,
+          "espera": 0,
+          "retorno": 5
+        },
+        {
+          "pid": 2,
+          "tid": 1,
+          "chegada": 1,
+          "prioridade": 1,
+          "demanda": 2,
+          "primeira": 10,
+          "conclusao": 12,
+          "resposta": 9,
+          "espera": 9,
+          "retorno": 11
+        },
+        {
+          "pid": 3,
+          "tid": 1,
+          "chegada": 2,
+          "prioridade": 1,
+          "demanda": 3,
+          "primeira": 5,
+          "conclusao": 10,
+          "resposta": 3,
+          "espera": 5,
+          "retorno": 8
+        },
+        {
+          "pid": 4,
+          "tid": 1,
+          "chegada": 3,
+          "prioridade": 1,
+          "demanda": 2,
+          "primeira": 7,
+          "conclusao": 9,
+          "resposta": 4,
+          "espera": 4,
+          "retorno": 6
+        }
+      ],
+      "duracao": 12,
+      "ocupado": 12,
+      "ocioso": 0,
+      "utilizacao": 100,
+      "vazaoProc": 0.3333333333333333,
+      "vazaoThread": 0.3333333333333333,
+      "trocasProc": 4,
+      "trocasThread": 4,
+      "eventosQuantum": [
+        {
+          "t": 7,
+          "tipo": "fim_quantum_proc",
+          "pid": 3,
+          "tid": 1,
+          "thread_concluiu": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "T10",
+    "nome": "Chegada à fila alta durante atendimento da fila normal (nível de threads)",
+    "situacao": "T1 (prioridade 2, fila normal) não é interrompida pela chegada de T2 (prioridade 1); depois T2 é atendida pela fila alta",
+    "cfg": {
+      "externo": "FCFS",
+      "interno": "MQ",
+      "qProc": 4,
+      "qThread": 2
+    },
+    "carga": {
+      "nome": "T10",
+      "processos": [
+        {
+          "pid": 1,
+          "chegada": 0,
+          "prioridade": 1,
+          "threads": [
+            {
+              "tid": 1,
+              "chegada": 0,
+              "prioridade": 2,
+              "demanda": 3
+            },
+            {
+              "tid": 2,
+              "chegada": 1,
+              "prioridade": 1,
+              "demanda": 2
+            }
+          ]
+        }
+      ]
+    },
+    "esperado": "[0,3) P1/T1; [3,5) P1/T2",
+    "obtido": "[0,3) P1/T1; [3,5) P1/T2",
+    "ok": true,
+    "metricas": {
+      "processos": [
+        {
+          "pid": 1,
+          "chegada": 0,
+          "prioridade": 1,
+          "nThreads": 2,
+          "demanda": 5,
+          "primeira": 0,
+          "conclusao": 5,
+          "resposta": 0,
+          "espera": 0,
+          "retorno": 5
+        }
+      ],
+      "threads": [
+        {
+          "pid": 1,
+          "tid": 1,
+          "chegada": 0,
+          "prioridade": 2,
+          "demanda": 3,
+          "primeira": 0,
+          "conclusao": 3,
+          "resposta": 0,
+          "espera": 0,
+          "retorno": 3
+        },
+        {
+          "pid": 1,
+          "tid": 2,
+          "chegada": 1,
+          "prioridade": 1,
+          "demanda": 2,
+          "primeira": 3,
+          "conclusao": 5,
+          "resposta": 2,
+          "espera": 2,
+          "retorno": 4
+        }
+      ],
+      "duracao": 5,
+      "ocupado": 5,
+      "ocioso": 0,
+      "utilizacao": 100,
+      "vazaoProc": 0.2,
+      "vazaoThread": 0.4,
+      "trocasProc": 0,
+      "trocasThread": 1,
+      "eventosQuantum": []
+    }
+  },
+  {
+    "id": "T11",
+    "nome": "Política interna Prioridade (menor valor primeiro)",
+    "situacao": "Três threads chegam juntas em P1 com prioridades 3, 1 e 2",
+    "cfg": {
+      "externo": "FCFS",
+      "interno": "PRIO",
+      "qProc": 4,
+      "qThread": 2
+    },
+    "carga": {
+      "nome": "T11",
+      "processos": [
+        {
+          "pid": 1,
+          "chegada": 0,
+          "prioridade": 1,
+          "threads": [
+            {
+              "tid": 1,
+              "chegada": 0,
+              "prioridade": 3,
+              "demanda": 4
+            },
+            {
+              "tid": 2,
+              "chegada": 0,
+              "prioridade": 1,
+              "demanda": 6
+            },
+            {
+              "tid": 3,
+              "chegada": 0,
+              "prioridade": 2,
+              "demanda": 2
+            }
+          ]
+        }
+      ]
+    },
+    "esperado": "[0,6) P1/T2; [6,8) P1/T3; [8,12) P1/T1",
+    "obtido": "[0,6) P1/T2; [6,8) P1/T3; [8,12) P1/T1",
+    "ok": true,
+    "metricas": {
+      "processos": [
+        {
+          "pid": 1,
+          "chegada": 0,
+          "prioridade": 1,
+          "nThreads": 3,
+          "demanda": 12,
+          "primeira": 0,
+          "conclusao": 12,
+          "resposta": 0,
+          "espera": 0,
+          "retorno": 12
+        }
+      ],
+      "threads": [
+        {
+          "pid": 1,
+          "tid": 1,
+          "chegada": 0,
+          "prioridade": 3,
+          "demanda": 4,
+          "primeira": 8,
+          "conclusao": 12,
+          "resposta": 8,
+          "espera": 8,
+          "retorno": 12
+        },
+        {
+          "pid": 1,
+          "tid": 2,
+          "chegada": 0,
+          "prioridade": 1,
+          "demanda": 6,
+          "primeira": 0,
+          "conclusao": 6,
+          "resposta": 0,
+          "espera": 0,
+          "retorno": 6
+        },
+        {
+          "pid": 1,
+          "tid": 3,
+          "chegada": 0,
+          "prioridade": 2,
+          "demanda": 2,
+          "primeira": 6,
+          "conclusao": 8,
+          "resposta": 6,
+          "espera": 6,
+          "retorno": 8
+        }
+      ],
+      "duracao": 12,
+      "ocupado": 12,
+      "ocioso": 0,
+      "utilizacao": 100,
+      "vazaoProc": 0.08333333333333333,
+      "vazaoThread": 0.25,
+      "trocasProc": 0,
+      "trocasThread": 2,
+      "eventosQuantum": []
+    }
+  },
+  {
+    "id": "T12",
+    "nome": "Política interna SJF (menor demanda restante primeiro)",
+    "situacao": "Mesma carga de T11, escolha pela menor demanda restante",
+    "cfg": {
+      "externo": "FCFS",
+      "interno": "SJF",
+      "qProc": 4,
+      "qThread": 2
+    },
+    "carga": {
+      "nome": "T12",
+      "processos": [
+        {
+          "pid": 1,
+          "chegada": 0,
+          "prioridade": 1,
+          "threads": [
+            {
+              "tid": 1,
+              "chegada": 0,
+              "prioridade": 3,
+              "demanda": 4
+            },
+            {
+              "tid": 2,
+              "chegada": 0,
+              "prioridade": 1,
+              "demanda": 6
+            },
+            {
+              "tid": 3,
+              "chegada": 0,
+              "prioridade": 2,
+              "demanda": 2
+            }
+          ]
+        }
+      ]
+    },
+    "esperado": "[0,2) P1/T3; [2,6) P1/T1; [6,12) P1/T2",
+    "obtido": "[0,2) P1/T3; [2,6) P1/T1; [6,12) P1/T2",
+    "ok": true,
+    "metricas": {
+      "processos": [
+        {
+          "pid": 1,
+          "chegada": 0,
+          "prioridade": 1,
+          "nThreads": 3,
+          "demanda": 12,
+          "primeira": 0,
+          "conclusao": 12,
+          "resposta": 0,
+          "espera": 0,
+          "retorno": 12
+        }
+      ],
+      "threads": [
+        {
+          "pid": 1,
+          "tid": 1,
+          "chegada": 0,
+          "prioridade": 3,
+          "demanda": 4,
+          "primeira": 2,
+          "conclusao": 6,
+          "resposta": 2,
+          "espera": 2,
+          "retorno": 6
+        },
+        {
+          "pid": 1,
+          "tid": 2,
+          "chegada": 0,
+          "prioridade": 1,
+          "demanda": 6,
+          "primeira": 6,
+          "conclusao": 12,
+          "resposta": 6,
+          "espera": 6,
+          "retorno": 12
+        },
+        {
+          "pid": 1,
+          "tid": 3,
+          "chegada": 0,
+          "prioridade": 2,
+          "demanda": 2,
+          "primeira": 0,
+          "conclusao": 2,
+          "resposta": 0,
+          "espera": 0,
+          "retorno": 2
+        }
+      ],
+      "duracao": 12,
+      "ocupado": 12,
+      "ocioso": 0,
+      "utilizacao": 100,
+      "vazaoProc": 0.08333333333333333,
+      "vazaoThread": 0.25,
+      "trocasProc": 0,
+      "trocasThread": 2,
+      "eventosQuantum": []
+    }
+  }
+]

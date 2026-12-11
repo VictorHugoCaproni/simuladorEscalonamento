@@ -1,0 +1,1618 @@
+{
+ "exemplo_rr": {
+  "carga": "Exemplo de interação entre quanta (seção 3.1)",
+  "cfg": {
+   "externo": "RR",
+   "interno": "RR",
+   "qProc": 2,
+   "qThread": 3
+  },
+  "segs": [
+   {
+    "ini": 0,
+    "fim": 2,
+    "pid": 1,
+    "tid": 1
+   },
+   {
+    "ini": 2,
+    "fim": 4,
+    "pid": 2,
+    "tid": 1
+   },
+   {
+    "ini": 4,
+    "fim": 5,
+    "pid": 1,
+    "tid": 1
+   },
+   {
+    "ini": 5,
+    "fim": 6,
+    "pid": 1,
+    "tid": 2
+   },
+   {
+    "ini": 6,
+    "fim": 7,
+    "pid": 1,
+    "tid": 2
+   },
+   {
+    "ini": 7,
+    "fim": 8,
+    "pid": 1,
+    "tid": 1
+   }
+  ],
+  "eventosQuantum": [
+   {
+    "t": 2,
+    "tipo": "fim_quantum_proc",
+    "pid": 1,
+    "tid": 1,
+    "thread_concluiu": false
+   },
+   {
+    "t": 5,
+    "tipo": "fim_quantum_thread",
+    "pid": 1,
+    "tid": 1,
+    "mesma": false
+   },
+   {
+    "t": 6,
+    "tipo": "fim_quantum_proc",
+    "pid": 1,
+    "tid": 2,
+    "thread_concluiu": false
+   }
+  ],
+  "processos": [
+   {
+    "pid": 1,
+    "chegada": 0,
+    "prioridade": 1,
+    "nThreads": 2,
+    "demanda": 6,
+    "primeira": 0,
+    "conclusao": 8,
+    "resposta": 0,
+    "espera": 2,
+    "retorno": 8
+   },
+   {
+    "pid": 2,
+    "chegada": 0,
+    "prioridade": 1,
+    "nThreads": 1,
+    "demanda": 2,
+    "primeira": 2,
+    "conclusao": 4,
+    "resposta": 2,
+    "espera": 2,
+    "retorno": 4
+   }
+  ],
+  "threads": [
+   {
+    "pid": 1,
+    "tid": 1,
+    "chegada": 0,
+    "prioridade": 1,
+    "demanda": 4,
+    "primeira": 0,
+    "conclusao": 8,
+    "resposta": 0,
+    "espera": 4,
+    "retorno": 8
+   },
+   {
+    "pid": 1,
+    "tid": 2,
+    "chegada": 0,
+    "prioridade": 1,
+    "demanda": 2,
+    "primeira": 5,
+    "conclusao": 7,
+    "resposta": 5,
+    "espera": 5,
+    "retorno": 7
+   },
+   {
+    "pid": 2,
+    "tid": 1,
+    "chegada": 0,
+    "prioridade": 1,
+    "demanda": 2,
+    "primeira": 2,
+    "conclusao": 4,
+    "resposta": 2,
+    "espera": 2,
+    "retorno": 4
+   }
+  ],
+  "medias": {
+   "proc": {
+    "resposta": 1,
+    "espera": 2,
+    "retorno": 6
+   },
+   "thread": {
+    "resposta": 2.3333333333333335,
+    "espera": 3.6666666666666665,
+    "retorno": 6.333333333333333
+   }
+  },
+  "duracao": 8,
+  "trocasProc": 2,
+  "trocasThread": 4
+ },
+ "cargaB_RR_RR": {
+  "carga": "Carga B - chegadas distribuídas",
+  "cfg": {
+   "externo": "RR",
+   "interno": "RR",
+   "qProc": 4,
+   "qThread": 2
+  },
+  "segs": [
+   {
+    "ini": 0,
+    "fim": 2,
+    "pid": 1,
+    "tid": 1
+   },
+   {
+    "ini": 2,
+    "fim": 4,
+    "pid": 1,
+    "tid": 2
+   },
+   {
+    "ini": 4,
+    "fim": 5,
+    "pid": 1,
+    "tid": 1
+   },
+   {
+    "ini": 5,
+    "fim": 8,
+    "ocioso": true
+   },
+   {
+    "ini": 8,
+    "fim": 10,
+    "pid": 2,
+    "tid": 1
+   },
+   {
+    "ini": 10,
+    "fim": 12,
+    "pid": 2,
+    "tid": 2
+   },
+   {
+    "ini": 12,
+    "fim": 14,
+    "pid": 3,
+    "tid": 1
+   },
+   {
+    "ini": 14,
+    "fim": 16,
+    "pid": 3,
+    "tid": 2
+   },
+   {
+    "ini": 16,
+    "fim": 18,
+    "pid": 4,
+    "tid": 1
+   },
+   {
+    "ini": 18,
+    "fim": 20,
+    "pid": 4,
+    "tid": 1
+   },
+   {
+    "ini": 20,
+    "fim": 22,
+    "pid": 2,
+    "tid": 1
+   },
+   {
+    "ini": 22,
+    "fim": 23,
+    "pid": 2,
+    "tid": 2
+   },
+   {
+    "ini": 23,
+    "fim": 25,
+    "pid": 3,
+    "tid": 1
+   },
+   {
+    "ini": 25,
+    "fim": 26,
+    "pid": 3,
+    "tid": 1
+   },
+   {
+    "ini": 26,
+    "fim": 28,
+    "pid": 4,
+    "tid": 1
+   },
+   {
+    "ini": 28,
+    "fim": 30,
+    "ocioso": true
+   },
+   {
+    "ini": 30,
+    "fim": 32,
+    "pid": 5,
+    "tid": 1
+   },
+   {
+    "ini": 32,
+    "fim": 34,
+    "ocioso": true
+   },
+   {
+    "ini": 34,
+    "fim": 36,
+    "pid": 5,
+    "tid": 2
+   },
+   {
+    "ini": 36,
+    "fim": 37,
+    "pid": 5,
+    "tid": 2
+   }
+  ],
+  "eventosQuantum": [
+   {
+    "t": 2,
+    "tipo": "fim_quantum_thread",
+    "pid": 1,
+    "tid": 1,
+    "mesma": false
+   },
+   {
+    "t": 4,
+    "tipo": "fim_quantum_proc",
+    "pid": 1,
+    "tid": 2,
+    "thread_concluiu": true
+   },
+   {
+    "t": 10,
+    "tipo": "fim_quantum_thread",
+    "pid": 2,
+    "tid": 1,
+    "mesma": true
+   },
+   {
+    "t": 12,
+    "tipo": "fim_quantum_proc",
+    "pid": 2,
+    "tid": 2,
+    "thread_concluiu": false
+   },
+   {
+    "t": 12,
+    "tipo": "fim_quantum_thread",
+    "pid": 2,
+    "tid": 2,
+    "mesma": false
+   },
+   {
+    "t": 14,
+    "tipo": "fim_quantum_thread",
+    "pid": 3,
+    "tid": 1,
+    "mesma": false
+   },
+   {
+    "t": 16,
+    "tipo": "fim_quantum_proc",
+    "pid": 3,
+    "tid": 2,
+    "thread_concluiu": true
+   },
+   {
+    "t": 18,
+    "tipo": "fim_quantum_thread",
+    "pid": 4,
+    "tid": 1,
+    "mesma": true
+   },
+   {
+    "t": 20,
+    "tipo": "fim_quantum_proc",
+    "pid": 4,
+    "tid": 1,
+    "thread_concluiu": false
+   },
+   {
+    "t": 20,
+    "tipo": "fim_quantum_thread",
+    "pid": 4,
+    "tid": 1,
+    "mesma": false
+   },
+   {
+    "t": 25,
+    "tipo": "fim_quantum_thread",
+    "pid": 3,
+    "tid": 1,
+    "mesma": true
+   },
+   {
+    "t": 36,
+    "tipo": "fim_quantum_thread",
+    "pid": 5,
+    "tid": 2,
+    "mesma": true
+   }
+  ],
+  "processos": [
+   {
+    "pid": 1,
+    "chegada": 0,
+    "prioridade": 2,
+    "nThreads": 2,
+    "demanda": 5,
+    "primeira": 0,
+    "conclusao": 5,
+    "resposta": 0,
+    "espera": 0,
+    "retorno": 5
+   },
+   {
+    "pid": 2,
+    "chegada": 8,
+    "prioridade": 1,
+    "nThreads": 2,
+    "demanda": 7,
+    "primeira": 8,
+    "conclusao": 23,
+    "resposta": 0,
+    "espera": 8,
+    "retorno": 15
+   },
+   {
+    "pid": 3,
+    "chegada": 9,
+    "prioridade": 3,
+    "nThreads": 2,
+    "demanda": 7,
+    "primeira": 12,
+    "conclusao": 26,
+    "resposta": 3,
+    "espera": 10,
+    "retorno": 17
+   },
+   {
+    "pid": 4,
+    "chegada": 11,
+    "prioridade": 2,
+    "nThreads": 1,
+    "demanda": 6,
+    "primeira": 16,
+    "conclusao": 28,
+    "resposta": 5,
+    "espera": 11,
+    "retorno": 17
+   },
+   {
+    "pid": 5,
+    "chegada": 30,
+    "prioridade": 1,
+    "nThreads": 2,
+    "demanda": 5,
+    "primeira": 30,
+    "conclusao": 37,
+    "resposta": 0,
+    "espera": 0,
+    "retorno": 7
+   }
+  ],
+  "threads": [
+   {
+    "pid": 1,
+    "tid": 1,
+    "chegada": 0,
+    "prioridade": 1,
+    "demanda": 3,
+    "primeira": 0,
+    "conclusao": 5,
+    "resposta": 0,
+    "espera": 2,
+    "retorno": 5
+   },
+   {
+    "pid": 1,
+    "tid": 2,
+    "chegada": 0,
+    "prioridade": 2,
+    "demanda": 2,
+    "primeira": 2,
+    "conclusao": 4,
+    "resposta": 2,
+    "espera": 2,
+    "retorno": 4
+   },
+   {
+    "pid": 2,
+    "tid": 1,
+    "chegada": 8,
+    "prioridade": 2,
+    "demanda": 4,
+    "primeira": 8,
+    "conclusao": 22,
+    "resposta": 0,
+    "espera": 10,
+    "retorno": 14
+   },
+   {
+    "pid": 2,
+    "tid": 2,
+    "chegada": 10,
+    "prioridade": 1,
+    "demanda": 3,
+    "primeira": 10,
+    "conclusao": 23,
+    "resposta": 0,
+    "espera": 10,
+    "retorno": 13
+   },
+   {
+    "pid": 3,
+    "tid": 1,
+    "chegada": 9,
+    "prioridade": 1,
+    "demanda": 5,
+    "primeira": 12,
+    "conclusao": 26,
+    "resposta": 3,
+    "espera": 12,
+    "retorno": 17
+   },
+   {
+    "pid": 3,
+    "tid": 2,
+    "chegada": 12,
+    "prioridade": 3,
+    "demanda": 2,
+    "primeira": 14,
+    "conclusao": 16,
+    "resposta": 2,
+    "espera": 2,
+    "retorno": 4
+   },
+   {
+    "pid": 4,
+    "tid": 1,
+    "chegada": 11,
+    "prioridade": 3,
+    "demanda": 6,
+    "primeira": 16,
+    "conclusao": 28,
+    "resposta": 5,
+    "espera": 11,
+    "retorno": 17
+   },
+   {
+    "pid": 5,
+    "tid": 1,
+    "chegada": 30,
+    "prioridade": 1,
+    "demanda": 2,
+    "primeira": 30,
+    "conclusao": 32,
+    "resposta": 0,
+    "espera": 0,
+    "retorno": 2
+   },
+   {
+    "pid": 5,
+    "tid": 2,
+    "chegada": 34,
+    "prioridade": 2,
+    "demanda": 3,
+    "primeira": 34,
+    "conclusao": 37,
+    "resposta": 0,
+    "espera": 0,
+    "retorno": 3
+   }
+  ],
+  "medias": {
+   "proc": {
+    "resposta": 1.6,
+    "espera": 5.8,
+    "retorno": 12.2
+   },
+   "thread": {
+    "resposta": 1.3333333333333333,
+    "espera": 5.444444444444445,
+    "retorno": 8.777777777777779
+   }
+  },
+  "duracao": 37,
+  "trocasProc": 5,
+  "trocasThread": 10
+ },
+ "cargaA_RR_RR": {
+  "carga": "Carga A - concorrência",
+  "cfg": {
+   "externo": "RR",
+   "interno": "RR",
+   "qProc": 4,
+   "qThread": 2
+  },
+  "segs": [
+   {
+    "ini": 0,
+    "fim": 2,
+    "pid": 1,
+    "tid": 1
+   },
+   {
+    "ini": 2,
+    "fim": 4,
+    "pid": 1,
+    "tid": 2
+   },
+   {
+    "ini": 4,
+    "fim": 6,
+    "pid": 2,
+    "tid": 1
+   },
+   {
+    "ini": 6,
+    "fim": 8,
+    "pid": 2,
+    "tid": 2
+   },
+   {
+    "ini": 8,
+    "fim": 10,
+    "pid": 3,
+    "tid": 1
+   },
+   {
+    "ini": 10,
+    "fim": 12,
+    "pid": 3,
+    "tid": 1
+   },
+   {
+    "ini": 12,
+    "fim": 14,
+    "pid": 4,
+    "tid": 1
+   },
+   {
+    "ini": 14,
+    "fim": 16,
+    "pid": 4,
+    "tid": 2
+   },
+   {
+    "ini": 16,
+    "fim": 18,
+    "pid": 5,
+    "tid": 1
+   },
+   {
+    "ini": 18,
+    "fim": 20,
+    "pid": 5,
+    "tid": 1
+   },
+   {
+    "ini": 20,
+    "fim": 22,
+    "pid": 6,
+    "tid": 1
+   },
+   {
+    "ini": 22,
+    "fim": 23,
+    "pid": 6,
+    "tid": 2
+   },
+   {
+    "ini": 23,
+    "fim": 24,
+    "pid": 6,
+    "tid": 1
+   },
+   {
+    "ini": 24,
+    "fim": 26,
+    "pid": 1,
+    "tid": 3
+   },
+   {
+    "ini": 26,
+    "fim": 28,
+    "pid": 1,
+    "tid": 1
+   },
+   {
+    "ini": 28,
+    "fim": 30,
+    "pid": 2,
+    "tid": 1
+   },
+   {
+    "ini": 30,
+    "fim": 32,
+    "pid": 2,
+    "tid": 2
+   },
+   {
+    "ini": 32,
+    "fim": 34,
+    "pid": 3,
+    "tid": 1
+   },
+   {
+    "ini": 34,
+    "fim": 36,
+    "pid": 3,
+    "tid": 1
+   },
+   {
+    "ini": 36,
+    "fim": 38,
+    "pid": 4,
+    "tid": 3
+   },
+   {
+    "ini": 38,
+    "fim": 40,
+    "pid": 4,
+    "tid": 2
+   },
+   {
+    "ini": 40,
+    "fim": 41,
+    "pid": 5,
+    "tid": 1
+   },
+   {
+    "ini": 41,
+    "fim": 42,
+    "pid": 6,
+    "tid": 1
+   },
+   {
+    "ini": 42,
+    "fim": 44,
+    "pid": 6,
+    "tid": 1
+   },
+   {
+    "ini": 44,
+    "fim": 45,
+    "pid": 6,
+    "tid": 1
+   },
+   {
+    "ini": 45,
+    "fim": 46,
+    "pid": 1,
+    "tid": 2
+   },
+   {
+    "ini": 46,
+    "fim": 48,
+    "pid": 1,
+    "tid": 3
+   },
+   {
+    "ini": 48,
+    "fim": 49,
+    "pid": 1,
+    "tid": 1
+   },
+   {
+    "ini": 49,
+    "fim": 51,
+    "pid": 2,
+    "tid": 2
+   },
+   {
+    "ini": 51,
+    "fim": 53,
+    "pid": 3,
+    "tid": 1
+   },
+   {
+    "ini": 53,
+    "fim": 54,
+    "pid": 4,
+    "tid": 3
+   },
+   {
+    "ini": 54,
+    "fim": 56,
+    "pid": 4,
+    "tid": 2
+   },
+   {
+    "ini": 56,
+    "fim": 57,
+    "pid": 4,
+    "tid": 2
+   },
+   {
+    "ini": 57,
+    "fim": 58,
+    "pid": 6,
+    "tid": 1
+   },
+   {
+    "ini": 58,
+    "fim": 60,
+    "pid": 6,
+    "tid": 1
+   },
+   {
+    "ini": 60,
+    "fim": 61,
+    "pid": 6,
+    "tid": 1
+   },
+   {
+    "ini": 61,
+    "fim": 62,
+    "pid": 1,
+    "tid": 1
+   },
+   {
+    "ini": 62,
+    "fim": 63,
+    "pid": 1,
+    "tid": 3
+   },
+   {
+    "ini": 63,
+    "fim": 65,
+    "pid": 1,
+    "tid": 1
+   },
+   {
+    "ini": 65,
+    "fim": 66,
+    "pid": 6,
+    "tid": 1
+   }
+  ],
+  "eventosQuantum": [
+   {
+    "t": 2,
+    "tipo": "fim_quantum_thread",
+    "pid": 1,
+    "tid": 1,
+    "mesma": false
+   },
+   {
+    "t": 4,
+    "tipo": "fim_quantum_proc",
+    "pid": 1,
+    "tid": 2,
+    "thread_concluiu": false
+   },
+   {
+    "t": 4,
+    "tipo": "fim_quantum_thread",
+    "pid": 1,
+    "tid": 2,
+    "mesma": false
+   },
+   {
+    "t": 6,
+    "tipo": "fim_quantum_thread",
+    "pid": 2,
+    "tid": 1,
+    "mesma": false
+   },
+   {
+    "t": 8,
+    "tipo": "fim_quantum_proc",
+    "pid": 2,
+    "tid": 2,
+    "thread_concluiu": false
+   },
+   {
+    "t": 8,
+    "tipo": "fim_quantum_thread",
+    "pid": 2,
+    "tid": 2,
+    "mesma": false
+   },
+   {
+    "t": 10,
+    "tipo": "fim_quantum_thread",
+    "pid": 3,
+    "tid": 1,
+    "mesma": true
+   },
+   {
+    "t": 12,
+    "tipo": "fim_quantum_proc",
+    "pid": 3,
+    "tid": 1,
+    "thread_concluiu": false
+   },
+   {
+    "t": 12,
+    "tipo": "fim_quantum_thread",
+    "pid": 3,
+    "tid": 1,
+    "mesma": false
+   },
+   {
+    "t": 16,
+    "tipo": "fim_quantum_proc",
+    "pid": 4,
+    "tid": 2,
+    "thread_concluiu": false
+   },
+   {
+    "t": 16,
+    "tipo": "fim_quantum_thread",
+    "pid": 4,
+    "tid": 2,
+    "mesma": false
+   },
+   {
+    "t": 18,
+    "tipo": "fim_quantum_thread",
+    "pid": 5,
+    "tid": 1,
+    "mesma": true
+   },
+   {
+    "t": 20,
+    "tipo": "fim_quantum_proc",
+    "pid": 5,
+    "tid": 1,
+    "thread_concluiu": false
+   },
+   {
+    "t": 20,
+    "tipo": "fim_quantum_thread",
+    "pid": 5,
+    "tid": 1,
+    "mesma": false
+   },
+   {
+    "t": 22,
+    "tipo": "fim_quantum_thread",
+    "pid": 6,
+    "tid": 1,
+    "mesma": false
+   },
+   {
+    "t": 24,
+    "tipo": "fim_quantum_proc",
+    "pid": 6,
+    "tid": 1,
+    "thread_concluiu": false
+   },
+   {
+    "t": 26,
+    "tipo": "fim_quantum_thread",
+    "pid": 1,
+    "tid": 3,
+    "mesma": false
+   },
+   {
+    "t": 28,
+    "tipo": "fim_quantum_proc",
+    "pid": 1,
+    "tid": 1,
+    "thread_concluiu": false
+   },
+   {
+    "t": 28,
+    "tipo": "fim_quantum_thread",
+    "pid": 1,
+    "tid": 1,
+    "mesma": false
+   },
+   {
+    "t": 32,
+    "tipo": "fim_quantum_proc",
+    "pid": 2,
+    "tid": 2,
+    "thread_concluiu": false
+   },
+   {
+    "t": 32,
+    "tipo": "fim_quantum_thread",
+    "pid": 2,
+    "tid": 2,
+    "mesma": false
+   },
+   {
+    "t": 34,
+    "tipo": "fim_quantum_thread",
+    "pid": 3,
+    "tid": 1,
+    "mesma": true
+   },
+   {
+    "t": 36,
+    "tipo": "fim_quantum_proc",
+    "pid": 3,
+    "tid": 1,
+    "thread_concluiu": false
+   },
+   {
+    "t": 36,
+    "tipo": "fim_quantum_thread",
+    "pid": 3,
+    "tid": 1,
+    "mesma": false
+   },
+   {
+    "t": 38,
+    "tipo": "fim_quantum_thread",
+    "pid": 4,
+    "tid": 3,
+    "mesma": false
+   },
+   {
+    "t": 40,
+    "tipo": "fim_quantum_proc",
+    "pid": 4,
+    "tid": 2,
+    "thread_concluiu": false
+   },
+   {
+    "t": 40,
+    "tipo": "fim_quantum_thread",
+    "pid": 4,
+    "tid": 2,
+    "mesma": false
+   },
+   {
+    "t": 42,
+    "tipo": "fim_quantum_thread",
+    "pid": 6,
+    "tid": 1,
+    "mesma": true
+   },
+   {
+    "t": 44,
+    "tipo": "fim_quantum_thread",
+    "pid": 6,
+    "tid": 1,
+    "mesma": true
+   },
+   {
+    "t": 45,
+    "tipo": "fim_quantum_proc",
+    "pid": 6,
+    "tid": 1,
+    "thread_concluiu": false
+   },
+   {
+    "t": 48,
+    "tipo": "fim_quantum_thread",
+    "pid": 1,
+    "tid": 3,
+    "mesma": false
+   },
+   {
+    "t": 49,
+    "tipo": "fim_quantum_proc",
+    "pid": 1,
+    "tid": 1,
+    "thread_concluiu": false
+   },
+   {
+    "t": 56,
+    "tipo": "fim_quantum_thread",
+    "pid": 4,
+    "tid": 2,
+    "mesma": true
+   },
+   {
+    "t": 58,
+    "tipo": "fim_quantum_thread",
+    "pid": 6,
+    "tid": 1,
+    "mesma": true
+   },
+   {
+    "t": 60,
+    "tipo": "fim_quantum_thread",
+    "pid": 6,
+    "tid": 1,
+    "mesma": true
+   },
+   {
+    "t": 61,
+    "tipo": "fim_quantum_proc",
+    "pid": 6,
+    "tid": 1,
+    "thread_concluiu": false
+   },
+   {
+    "t": 62,
+    "tipo": "fim_quantum_thread",
+    "pid": 1,
+    "tid": 1,
+    "mesma": false
+   }
+  ],
+  "processos": [
+   {
+    "pid": 1,
+    "chegada": 0,
+    "prioridade": 3,
+    "nThreads": 3,
+    "demanda": 16,
+    "primeira": 0,
+    "conclusao": 65,
+    "resposta": 0,
+    "espera": 49,
+    "retorno": 65
+   },
+   {
+    "pid": 2,
+    "chegada": 0,
+    "prioridade": 1,
+    "nThreads": 2,
+    "demanda": 10,
+    "primeira": 4,
+    "conclusao": 51,
+    "resposta": 4,
+    "espera": 41,
+    "retorno": 51
+   },
+   {
+    "pid": 3,
+    "chegada": 1,
+    "prioridade": 2,
+    "nThreads": 1,
+    "demanda": 10,
+    "primeira": 8,
+    "conclusao": 53,
+    "resposta": 7,
+    "espera": 42,
+    "retorno": 52
+   },
+   {
+    "pid": 4,
+    "chegada": 2,
+    "prioridade": 4,
+    "nThreads": 3,
+    "demanda": 12,
+    "primeira": 12,
+    "conclusao": 57,
+    "resposta": 10,
+    "espera": 43,
+    "retorno": 55
+   },
+   {
+    "pid": 5,
+    "chegada": 3,
+    "prioridade": 1,
+    "nThreads": 1,
+    "demanda": 5,
+    "primeira": 16,
+    "conclusao": 41,
+    "resposta": 13,
+    "espera": 33,
+    "retorno": 38
+   },
+   {
+    "pid": 6,
+    "chegada": 3,
+    "prioridade": 3,
+    "nThreads": 2,
+    "demanda": 13,
+    "primeira": 20,
+    "conclusao": 66,
+    "resposta": 17,
+    "espera": 50,
+    "retorno": 63
+   }
+  ],
+  "threads": [
+   {
+    "pid": 1,
+    "tid": 1,
+    "chegada": 0,
+    "prioridade": 2,
+    "demanda": 8,
+    "primeira": 0,
+    "conclusao": 65,
+    "resposta": 0,
+    "espera": 57,
+    "retorno": 65
+   },
+   {
+    "pid": 1,
+    "tid": 2,
+    "chegada": 0,
+    "prioridade": 1,
+    "demanda": 3,
+    "primeira": 2,
+    "conclusao": 46,
+    "resposta": 2,
+    "espera": 43,
+    "retorno": 46
+   },
+   {
+    "pid": 1,
+    "tid": 3,
+    "chegada": 2,
+    "prioridade": 3,
+    "demanda": 5,
+    "primeira": 24,
+    "conclusao": 63,
+    "resposta": 22,
+    "espera": 56,
+    "retorno": 61
+   },
+   {
+    "pid": 2,
+    "tid": 1,
+    "chegada": 0,
+    "prioridade": 1,
+    "demanda": 4,
+    "primeira": 4,
+    "conclusao": 30,
+    "resposta": 4,
+    "espera": 26,
+    "retorno": 30
+   },
+   {
+    "pid": 2,
+    "tid": 2,
+    "chegada": 1,
+    "prioridade": 2,
+    "demanda": 6,
+    "primeira": 6,
+    "conclusao": 51,
+    "resposta": 5,
+    "espera": 44,
+    "retorno": 50
+   },
+   {
+    "pid": 3,
+    "tid": 1,
+    "chegada": 1,
+    "prioridade": 1,
+    "demanda": 10,
+    "primeira": 8,
+    "conclusao": 53,
+    "resposta": 7,
+    "espera": 42,
+    "retorno": 52
+   },
+   {
+    "pid": 4,
+    "tid": 1,
+    "chegada": 2,
+    "prioridade": 2,
+    "demanda": 2,
+    "primeira": 12,
+    "conclusao": 14,
+    "resposta": 10,
+    "espera": 10,
+    "retorno": 12
+   },
+   {
+    "pid": 4,
+    "tid": 2,
+    "chegada": 2,
+    "prioridade": 1,
+    "demanda": 7,
+    "primeira": 14,
+    "conclusao": 57,
+    "resposta": 12,
+    "espera": 48,
+    "retorno": 55
+   },
+   {
+    "pid": 4,
+    "tid": 3,
+    "chegada": 4,
+    "prioridade": 3,
+    "demanda": 3,
+    "primeira": 36,
+    "conclusao": 54,
+    "resposta": 32,
+    "espera": 47,
+    "retorno": 50
+   },
+   {
+    "pid": 5,
+    "tid": 1,
+    "chegada": 3,
+    "prioridade": 1,
+    "demanda": 5,
+    "primeira": 16,
+    "conclusao": 41,
+    "resposta": 13,
+    "espera": 33,
+    "retorno": 38
+   },
+   {
+    "pid": 6,
+    "tid": 1,
+    "chegada": 3,
+    "prioridade": 3,
+    "demanda": 12,
+    "primeira": 20,
+    "conclusao": 66,
+    "resposta": 17,
+    "espera": 51,
+    "retorno": 63
+   },
+   {
+    "pid": 6,
+    "tid": 2,
+    "chegada": 3,
+    "prioridade": 2,
+    "demanda": 1,
+    "primeira": 22,
+    "conclusao": 23,
+    "resposta": 19,
+    "espera": 19,
+    "retorno": 20
+   }
+  ],
+  "medias": {
+   "proc": {
+    "resposta": 8.5,
+    "espera": 43,
+    "retorno": 54
+   },
+   "thread": {
+    "resposta": 11.916666666666666,
+    "espera": 39.666666666666664,
+    "retorno": 45.166666666666664
+   }
+  },
+  "duracao": 66,
+  "trocasProc": 18,
+  "trocasThread": 31
+ },
+ "cargaA_FCFS_FCFS": {
+  "carga": "Carga A - concorrência",
+  "cfg": {
+   "externo": "FCFS",
+   "interno": "FCFS",
+   "qProc": 4,
+   "qThread": 2
+  },
+  "segs": [
+   {
+    "ini": 0,
+    "fim": 8,
+    "pid": 1,
+    "tid": 1
+   },
+   {
+    "ini": 8,
+    "fim": 11,
+    "pid": 1,
+    "tid": 2
+   },
+   {
+    "ini": 11,
+    "fim": 16,
+    "pid": 1,
+    "tid": 3
+   },
+   {
+    "ini": 16,
+    "fim": 20,
+    "pid": 2,
+    "tid": 1
+   },
+   {
+    "ini": 20,
+    "fim": 26,
+    "pid": 2,
+    "tid": 2
+   },
+   {
+    "ini": 26,
+    "fim": 36,
+    "pid": 3,
+    "tid": 1
+   },
+   {
+    "ini": 36,
+    "fim": 38,
+    "pid": 4,
+    "tid": 1
+   },
+   {
+    "ini": 38,
+    "fim": 45,
+    "pid": 4,
+    "tid": 2
+   },
+   {
+    "ini": 45,
+    "fim": 48,
+    "pid": 4,
+    "tid": 3
+   },
+   {
+    "ini": 48,
+    "fim": 53,
+    "pid": 5,
+    "tid": 1
+   },
+   {
+    "ini": 53,
+    "fim": 65,
+    "pid": 6,
+    "tid": 1
+   },
+   {
+    "ini": 65,
+    "fim": 66,
+    "pid": 6,
+    "tid": 2
+   }
+  ],
+  "eventosQuantum": [],
+  "processos": [
+   {
+    "pid": 1,
+    "chegada": 0,
+    "prioridade": 3,
+    "nThreads": 3,
+    "demanda": 16,
+    "primeira": 0,
+    "conclusao": 16,
+    "resposta": 0,
+    "espera": 0,
+    "retorno": 16
+   },
+   {
+    "pid": 2,
+    "chegada": 0,
+    "prioridade": 1,
+    "nThreads": 2,
+    "demanda": 10,
+    "primeira": 16,
+    "conclusao": 26,
+    "resposta": 16,
+    "espera": 16,
+    "retorno": 26
+   },
+   {
+    "pid": 3,
+    "chegada": 1,
+    "prioridade": 2,
+    "nThreads": 1,
+    "demanda": 10,
+    "primeira": 26,
+    "conclusao": 36,
+    "resposta": 25,
+    "espera": 25,
+    "retorno": 35
+   },
+   {
+    "pid": 4,
+    "chegada": 2,
+    "prioridade": 4,
+    "nThreads": 3,
+    "demanda": 12,
+    "primeira": 36,
+    "conclusao": 48,
+    "resposta": 34,
+    "espera": 34,
+    "retorno": 46
+   },
+   {
+    "pid": 5,
+    "chegada": 3,
+    "prioridade": 1,
+    "nThreads": 1,
+    "demanda": 5,
+    "primeira": 48,
+    "conclusao": 53,
+    "resposta": 45,
+    "espera": 45,
+    "retorno": 50
+   },
+   {
+    "pid": 6,
+    "chegada": 3,
+    "prioridade": 3,
+    "nThreads": 2,
+    "demanda": 13,
+    "primeira": 53,
+    "conclusao": 66,
+    "resposta": 50,
+    "espera": 50,
+    "retorno": 63
+   }
+  ],
+  "threads": [
+   {
+    "pid": 1,
+    "tid": 1,
+    "chegada": 0,
+    "prioridade": 2,
+    "demanda": 8,
+    "primeira": 0,
+    "conclusao": 8,
+    "resposta": 0,
+    "espera": 0,
+    "retorno": 8
+   },
+   {
+    "pid": 1,
+    "tid": 2,
+    "chegada": 0,
+    "prioridade": 1,
+    "demanda": 3,
+    "primeira": 8,
+    "conclusao": 11,
+    "resposta": 8,
+    "espera": 8,
+    "retorno": 11
+   },
+   {
+    "pid": 1,
+    "tid": 3,
+    "chegada": 2,
+    "prioridade": 3,
+    "demanda": 5,
+    "primeira": 11,
+    "conclusao": 16,
+    "resposta": 9,
+    "espera": 9,
+    "retorno": 14
+   },
+   {
+    "pid": 2,
+    "tid": 1,
+    "chegada": 0,
+    "prioridade": 1,
+    "demanda": 4,
+    "primeira": 16,
+    "conclusao": 20,
+    "resposta": 16,
+    "espera": 16,
+    "retorno": 20
+   },
+   {
+    "pid": 2,
+    "tid": 2,
+    "chegada": 1,
+    "prioridade": 2,
+    "demanda": 6,
+    "primeira": 20,
+    "conclusao": 26,
+    "resposta": 19,
+    "espera": 19,
+    "retorno": 25
+   },
+   {
+    "pid": 3,
+    "tid": 1,
+    "chegada": 1,
+    "prioridade": 1,
+    "demanda": 10,
+    "primeira": 26,
+    "conclusao": 36,
+    "resposta": 25,
+    "espera": 25,
+    "retorno": 35
+   },
+   {
+    "pid": 4,
+    "tid": 1,
+    "chegada": 2,
+    "prioridade": 2,
+    "demanda": 2,
+    "primeira": 36,
+    "conclusao": 38,
+    "resposta": 34,
+    "espera": 34,
+    "retorno": 36
+   },
+   {
+    "pid": 4,
+    "tid": 2,
+    "chegada": 2,
+    "prioridade": 1,
+    "demanda": 7,
+    "primeira": 38,
+    "conclusao": 45,
+    "resposta": 36,
+    "espera": 36,
+    "retorno": 43
+   },
+   {
+    "pid": 4,
+    "tid": 3,
+    "chegada": 4,
+    "prioridade": 3,
+    "demanda": 3,
+    "primeira": 45,
+    "conclusao": 48,
+    "resposta": 41,
+    "espera": 41,
+    "retorno": 44
+   },
+   {
+    "pid": 5,
+    "tid": 1,
+    "chegada": 3,
+    "prioridade": 1,
+    "demanda": 5,
+    "primeira": 48,
+    "conclusao": 53,
+    "resposta": 45,
+    "espera": 45,
+    "retorno": 50
+   },
+   {
+    "pid": 6,
+    "tid": 1,
+    "chegada": 3,
+    "prioridade": 3,
+    "demanda": 12,
+    "primeira": 53,
+    "conclusao": 65,
+    "resposta": 50,
+    "espera": 50,
+    "retorno": 62
+   },
+   {
+    "pid": 6,
+    "tid": 2,
+    "chegada": 3,
+    "prioridade": 2,
+    "demanda": 1,
+    "primeira": 65,
+    "conclusao": 66,
+    "resposta": 62,
+    "espera": 62,
+    "retorno": 63
+   }
+  ],
+  "medias": {
+   "proc": {
+    "resposta": 28.333333333333332,
+    "espera": 28.333333333333332,
+    "retorno": 39.333333333333336
+   },
+   "thread": {
+    "resposta": 28.75,
+    "espera": 28.75,
+    "retorno": 34.25
+   }
+  },
+  "duracao": 66,
+  "trocasProc": 5,
+  "trocasThread": 11
+ }
+}

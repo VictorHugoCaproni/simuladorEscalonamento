@@ -1,0 +1,37 @@
+{
+  "nome": "Exemplo de interação entre quanta (seção 3.1)",
+  "processos": [
+    {
+      "pid": 1,
+      "chegada": 0,
+      "prioridade": 1,
+      "threads": [
+        {
+          "tid": 1,
+          "chegada": 0,
+          "prioridade": 1,
+          "demanda": 4
+        },
+        {
+          "tid": 2,
+          "chegada": 0,
+          "prioridade": 1,
+          "demanda": 2
+        }
+      ]
+    },
+    {
+      "pid": 2,
+      "chegada": 0,
+      "prioridade": 1,
+      "threads": [
+        {
+          "tid": 1,
+          "chegada": 0,
+          "prioridade": 1,
+          "demanda": 2
+        }
+      ]
+    }
+  ]
+}

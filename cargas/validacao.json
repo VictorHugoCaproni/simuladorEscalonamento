@@ -1,0 +1,37 @@
+{
+  "nome": "Validação manual (seção 5)",
+  "processos": [
+    {
+      "pid": 1,
+      "chegada": 0,
+      "prioridade": 1,
+      "threads": [
+        {
+          "tid": 1,
+          "chegada": 0,
+          "prioridade": 1,
+          "demanda": 3
+        },
+        {
+          "tid": 2,
+          "chegada": 0,
+          "prioridade": 1,
+          "demanda": 2
+        }
+      ]
+    },
+    {
+      "pid": 2,
+      "chegada": 1,
+      "prioridade": 1,
+      "threads": [
+        {
+          "tid": 1,
+          "chegada": 1,
+          "prioridade": 1,
+          "demanda": 1
+        }
+      ]
+    }
+  ]
+}

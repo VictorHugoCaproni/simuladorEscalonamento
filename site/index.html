@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador de Escalonamento em Dois Níveis</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topo">
+  <div>
+    <h1>Simulador de Escalonamento em Dois Níveis</h1>
+    <p>Processos e threads · FCFS, SJF, Prioridade, Round Robin e Múltiplas Filas</p>
+  </div>
+  <div class="topo-info">
+    <strong>Sistemas Operacionais 1</strong> · IFSULDEMINAS, Campus Machado<br>
+    Tobias Silva, Victor Hugo, Hallison e João Eduardo
+  </div>
+</header>
+
+<nav class="abas" id="abas">
+  <button data-aba="carga" class="ativa">1. Carga</button>
+  <button data-aba="sim">2. Simulação</button>
+  <button data-aba="comp">3. Comparação (25 combinações)</button>
+  <button data-aba="quantum">4. Teste de quantum</button>
+  <button data-aba="val">5. Validação</button>
+</nav>
+
+<main>
+<!-- ============ CARGA ============ -->
+<section id="aba-carga" class="painel ativo">
+  <div class="barra">
+    <label>Carga de exemplo
+      <select id="sel-exemplo">
+        <option value="validacao">Validação manual (seção 5)</option>
+        <option value="exemplo_rr">Exemplo de quanta (seção 3.1)</option>
+        <option value="carga_A">Carga A - concorrência</option>
+        <option value="carga_B">Carga B - chegadas distribuídas</option>
+      </select>
+    </label>
+    <button id="btn-exemplo">Carregar exemplo</button>
+    <button id="btn-vazia">Nova carga vazia</button>
+    <label class="btn-arq">Importar JSON<input type="file" id="arq-json" accept=".json,application/json" hidden></label>
+    <button id="btn-exportar">Exportar JSON</button>
+  </div>
+  <div class="barra">
+    <label>Nome da carga <input type="text" id="nome-carga" size="34"></label>
+    <button id="btn-add-proc" class="primario">+ Processo</button>
+    <span class="dica">Menor número = maior prioridade. Chegadas &gt;= 0, demandas &gt; 0 e a thread não chega antes do seu processo.</span>
+  </div>
+  <div id="erros-carga" class="erros" hidden></div>
+  <div id="editor"></div>
+</section>
+
+<!-- ============ SIMULAÇÃO ============ -->
+<section id="aba-sim" class="painel">
+  <div class="cartao">
+    <h2>Configuração</h2>
+    <div class="grade-cfg">
+      <label>Algoritmo dos processos (nível externo)
+        <select id="alg-ext"></select></label>
+      <label>Algoritmo das threads (nível interno)
+        <select id="alg-int"></select></label>
+      <label>Quantum de processos (u.t.)
+        <input type="number" id="q-proc" min="1" value="4"></label>
+      <label>Quantum de threads (u.t.)
+        <input type="number" id="q-thr" min="1" value="2"></label>
+    </div>
+    <p class="dica">Os quanta valem para Round Robin e para a fila alta de Múltiplas Filas (prioridade 1). Nos demais algoritmos são ignorados.</p>
+    <div class="barra">
+      <button id="btn-exec" class="primario">Executar simulação</button>
+      <button id="btn-reset">Reiniciar</button>
+      <span id="msg-sim" class="dica"></span>
+    </div>
+  </div>
+  <div id="resultado" hidden></div>
+</section>
+
+<!-- ============ COMPARAÇÃO ============ -->
+<section id="aba-comp" class="painel">
+  <div class="cartao">
+    <h2>Comparação das 25 combinações</h2>
+    <p class="dica">Usa a carga da aba 1. Para comparar o nível externo, olhe uma coluna (política interna fixa). Para comparar o nível interno, olhe uma linha.</p>
+    <div class="grade-cfg">
+      <label>Quantum de processos <input type="number" id="c-qproc" min="1" value="4"></label>
+      <label>Quantum de threads <input type="number" id="c-qthr" min="1" value="2"></label>
+    </div>
+    <div class="barra">
+      <button id="btn-comp" class="primario">Rodar as 25 combinações</button>
+      <button id="btn-csv" disabled>Baixar CSV</button>
+      <span id="msg-comp" class="dica"></span>
+    </div>
+  </div>
+  <div id="comp-res" hidden></div>
+</section>
+
+<!-- ============ QUANTUM ============ -->
+<section id="aba-quantum" class="painel">
+  <div class="cartao">
+    <h2>Efeito do quantum</h2>
+    <p class="dica">Varia o quantum de apenas um nível e mantém o outro fixo, na carga da aba 1.</p>
+    <div class="grade-cfg">
+      <label>Algoritmo dos processos <select id="qt-ext"></select></label>
+      <label>Algoritmo das threads <select id="qt-int"></select></label>
+      <label>Nível cujo quantum varia
+        <select id="qt-nivel"><option value="proc">Processos</option><option value="thread">Threads</option></select></label>
+      <label>Quantum fixo do outro nível <input type="number" id="qt-fixo" min="1" value="2"></label>
+      <label>Quantum inicial <input type="number" id="qt-min" min="1" value="1"></label>
+      <label>Quantum final <input type="number" id="qt-max" min="1" value="10"></label>
+      <label>Métrica
+        <select id="qt-metrica">
+          <option value="resposta">Resposta média</option>
+          <option value="espera">Espera média</option>
+          <option value="retorno">Retorno médio</option>
+          <option value="trocas">Trocas</option>
+        </select></label>
+    </div>
+    <div class="barra"><button id="btn-quantum" class="primario">Gerar gráfico</button><span id="msg-qt" class="dica"></span></div>
+  </div>
+  <div id="qt-res" hidden></div>
+</section>
+
+<!-- ============ VALIDAÇÃO ============ -->
+<section id="aba-val" class="painel">
+  <div class="cartao">
+    <h2>Validação e testes</h2>
+    <p class="dica">Executa o exemplo de validação manual, o exemplo da seção 3.1 e os testes do item 5.1 e compara com as sequências calculadas à mão.</p>
+    <div class="barra"><button id="btn-val" class="primario">Executar testes</button><span id="msg-val" class="dica"></span></div>
+  </div>
+  <div id="val-res"></div>
+</section>
+</main>
+
+<footer>Tempos em unidades de tempo simuladas (u.t.). Troca de contexto com custo zero, uma CPU, sem E/S.</footer>
+
+<script src="js/sim.js"></script>
+<script src="js/casos.js"></script>
+<script src="js/cargas.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

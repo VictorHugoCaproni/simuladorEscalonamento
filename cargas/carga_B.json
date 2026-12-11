@@ -1,0 +1,94 @@
+{
+  "nome": "Carga B - chegadas distribuídas",
+  "processos": [
+    {
+      "pid": 1,
+      "chegada": 0,
+      "prioridade": 2,
+      "threads": [
+        {
+          "tid": 1,
+          "chegada": 0,
+          "prioridade": 1,
+          "demanda": 3
+        },
+        {
+          "tid": 2,
+          "chegada": 0,
+          "prioridade": 2,
+          "demanda": 2
+        }
+      ]
+    },
+    {
+      "pid": 2,
+      "chegada": 8,
+      "prioridade": 1,
+      "threads": [
+        {
+          "tid": 1,
+          "chegada": 8,
+          "prioridade": 2,
+          "demanda": 4
+        },
+        {
+          "tid": 2,
+          "chegada": 10,
+          "prioridade": 1,
+          "demanda": 3
+        }
+      ]
+    },
+    {
+      "pid": 3,
+      "chegada": 9,
+      "prioridade": 3,
+      "threads": [
+        {
+          "tid": 1,
+          "chegada": 9,
+          "prioridade": 1,
+          "demanda": 5
+        },
+        {
+          "tid": 2,
+          "chegada": 12,
+          "prioridade": 3,
+          "demanda": 2
+        }
+      ]
+    },
+    {
+      "pid": 4,
+      "chegada": 11,
+      "prioridade": 2,
+      "threads": [
+        {
+          "tid": 1,
+          "chegada": 11,
+          "prioridade": 3,
+          "demanda": 6
+        }
+      ]
+    },
+    {
+      "pid": 5,
+      "chegada": 30,
+      "prioridade": 1,
+      "threads": [
+        {
+          "tid": 1,
+          "chegada": 30,
+          "prioridade": 1,
+          "demanda": 2
+        },
+        {
+          "tid": 2,
+          "chegada": 34,
+          "prioridade": 2,
+          "demanda": 3
+        }
+      ]
+    }
+  ]
+}
